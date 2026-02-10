@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Me</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      background: linear-gradient(to top, #ffe6f2 0%, #ffccf2 100%);
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    /* Moon */
+    .moon {
+      position: absolute;
+      top: 50px;
+      right: 50px;
+      font-size: 80px;
+      z-index: 1;
+    }
+
+    /* Rainbow */
+    .rainbow {
+      position: absolute;
+      bottom: -50px;
+      left: -50px;
+      width: 200%;
+      height: 200px;
+      background: conic-gradient(red, orange, yellow, green, blue, indigo, violet, red);
+      border-radius: 50%;
+      opacity: 0.4;
+      z-index: 0;
+      animation: rainbowMove 10s linear infinite;
+    }
+
+    @keyframes rainbowMove {
+      0% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(-50px) rotate(45deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    a {
+      font-size: 28px;
+      color: hotpink;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Secret moving message */
+    .secret-message {
+      position: absolute;
+      font-size: 22px;
+      color: hotpink;
+      font-weight: bold;
+      white-space: nowrap;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Butterfly trail */
+    .butterfly {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(0,0) scale(0.5); opacity: 1; }
+      100% { transform: translate(30px,-80px) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Rainbow and Moon -->
+  <div class="rainbow"></div>
+  <div class="moon">🌙</div>
+
+  <!-- Click link -->
+  <a href="valentine.html" target="_blank">💗 Click me! 💗</a>
+
+  <!-- Moving secret message -->
+  <div class="secret-message" id="secretMsg">✨ A secret message awaits! 🌙✨</div>
+
+  <script>
+    const secretMsg = document.getElementById("secretMsg");
+
+    // Set initial position
+    let posX = 0;
+    let posY = 150;
+    let speedX = 2;
+    let speedY = 1.5;
+
+    function moveMessage() {
+      const width = window.innerWidth - secretMsg.offsetWidth;
+      const height = window.innerHeight - secretMsg.offsetHeight;
+
+      posX += speedX;
+      posY += speedY;
+
+      if(posX > width || posX < 0) speedX *= -1;
+      if(posY > height || posY < 0) speedY *= -1;
+
+      secretMsg.style.left = posX + "px";
+      secretMsg.style.top = posY + "px";
+
+      // create butterfly trail
+      createButterfly(posX, posY);
+
+      requestAnimationFrame(moveMessage);
+    }
+
+    function createButterfly(x, y) {
+      const butterfly = document.createElement("div");
+      butterfly.className = "butterfly";
+      butterfly.innerHTML = "🦋";
+      butterfly.style.left = x + "px";
+      butterfly.style.top = y + "px";
+      document.body.appendChild(butterfly);
+
+      setTimeout(() => butterfly.remove(), 2000);
+    }
+
+    moveMessage();
+  </script>
+
+</body>
+</html>
